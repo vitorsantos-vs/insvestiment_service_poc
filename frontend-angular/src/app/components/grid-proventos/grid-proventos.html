@@ -1,0 +1,44 @@
+<div class="container">
+  <header class="header">
+    <h2>Visão Integrada de Custódia e Proventos</h2>
+    <div class="card-total">
+      <span>Total a Receber Previsto:</span>
+      <strong>{{ totalGeral | currency:'BRL' }}</strong> 
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input 
+      type="text" 
+      placeholder="Filtrar por Ticker (ex: PETR4)" 
+      [(ngModel)]="filtroTicker" 
+      (input)="aplicarFiltro()"
+      class="input-filtro">
+      
+    <button class="btn-exportar" (click)="carregarDados(1)">Atualizar Dados</button>
+  </div>
+
+  <table class="grid-table">
+    <thead>
+      <tr>
+        <th (click)="ordenarPor('ticker')">Ativo ↕</th>
+        <th (click)="ordenarPor('quantidade')">Qtd Custódia ↕</th>
+        <th (click)="ordenarPor('div_por_acao')">Div. por Ação ↕</th>
+        <th (click)="ordenarPor('total_receber')">Total a Receber ↕</th>
+        <th (click)="ordenarPor('data_pagamento')">Data Pagamento ↕</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let provento of dadosExibicao">
+        <td><strong>{{ provento.ticker }}</strong></td>
+        <td>{{ provento.quantidade }}</td>
+        <td>{{ provento.div_por_acao | currency:'BRL' }}</td>
+        <td class="destaque-valor">{{ provento.total_receber | currency:'BRL' }}</td>
+        <td>{{ provento.data_pagamento | date:'dd/MM/yyyy' }}</td>
+      </tr>
+      <tr *ngIf="dadosExibicao.length === 0">
+        <td colspan="5" class="empty-state">Nenhum provento encontrado.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
