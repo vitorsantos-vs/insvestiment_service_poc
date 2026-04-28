@@ -79,3 +79,42 @@ h2 { color: #2c3e50; margin: 0; }
 .destaque-valor { color: #2e7d32; font-weight: bold; }
 
 .empty-state { text-align: center; padding: 2rem; color: #6c757d; }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.botoes-acao {
+  display: flex;
+  gap: 10px; /* Espaço entre os botões */
+}
+
+.btn-atualizar {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-atualizar:hover { background-color: #1b5e20; }
+
+.btn-exportar-csv {
+  background-color: #f8f9fa;
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn-exportar-csv:hover {
+  background-color: #e8f5e9;
+}

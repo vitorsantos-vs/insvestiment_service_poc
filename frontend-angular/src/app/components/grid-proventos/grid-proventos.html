@@ -15,7 +15,10 @@
       (input)="aplicarFiltro()"
       class="input-filtro">
       
-    <button class="btn-exportar" (click)="carregarDados(1)">Atualizar Dados</button>
+    <div class="botoes-acao">
+      <button class="btn-exportar-csv" (click)="exportarCSV()">Exportar CSV</button>
+      <button class="btn-atualizar" (click)="carregarDados(1)">Atualizar Dados</button>
+    </div>
   </div>
 
   <table class="grid-table">
