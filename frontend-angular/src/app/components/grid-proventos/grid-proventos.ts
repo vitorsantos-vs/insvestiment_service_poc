@@ -18,10 +18,12 @@ export class GridProventosComponent implements OnInit {
   colunaOrdenacao: keyof Provento | '' = ''; 
   ordemCrescente: boolean = true;
 
+  clienteSelecionado: number = 1;
+
   constructor(private custodiaService: CustodiaService) {}
 
   ngOnInit(): void {
-    this.carregarDados(1);
+    this.carregarDados(this.clienteSelecionado);
   }
 
   carregarDados(clienteId: number): void {

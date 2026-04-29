@@ -8,6 +8,16 @@
   </header>
 
   <div class="toolbar">
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <label>ID Cliente:</label>
+      <input 
+        type="number" 
+        style="width: 70px;"
+        class="input-filtro"
+        [(ngModel)]="clienteSelecionado" 
+        (change)="carregarDados(clienteSelecionado)">
+    </div>
+
     <input 
       type="text" 
       placeholder="Filtrar por Ticker (ex: PETR4)" 
@@ -17,7 +27,7 @@
       
     <div class="botoes-acao">
       <button class="btn-exportar-csv" (click)="exportarCSV()">Exportar CSV</button>
-      <button class="btn-atualizar" (click)="carregarDados(1)">Atualizar Dados</button>
+      <button class="btn-atualizar" (click)="carregarDados(clienteSelecionado)">Atualizar Dados</button>
     </div>
   </div>
 
