@@ -1,52 +1,124 @@
-# 📊 Investment Service POC
+# Investment Service POC
 
-Prova de Conceito (POC) de uma plataforma de investimentos para visualização de custódia e cálculo de proventos.
+Prova de Conceito (POC) de uma plataforma de investimentos para visualizacao de custodia e calculo de proventos.
 
-## 📝 O que o projeto faz
-* **Consolidação de Carteira:** Exibe ativos em custódia integrados com dados de dividendos.
-* **Cálculo Automático:** Motor em Python que processa o total de proventos a receber.
-* **Filtros Inteligentes:** Busca dinâmica por ticker de ativo.
-* **Exportação Leve:** Download de relatórios em CSV gerado diretamente no navegador (performance otimizada).
+## O que o projeto faz
 
-## 🛠️ Como rodar na máquina
+* **Consolidacao de Carteira:** Exibe ativos em custodia integrados com dados de dividendos.
+* **Calculo Automatico:** Motor em Python que processa o total de proventos a receber.
+* **CRUD Completo:** Endpoints para criar, listar, atualizar e remover proventos.
+* **Filtros Inteligentes:** Busca dinamica por ticker, intervalo de datas via API e no frontend.
+* **Exportacao Leve:** Download de relatorios em CSV gerado diretamente no navegador.
 
-### 1. Clonar o Repositório
+## Estrutura do Projeto
+
+```
+insvestiment_service_poc/
+|-- backend-python/          # API FastAPI
+|   |-- app/
+|   |   |-- main.py          # Entry point da aplicacao
+|   |   |-- config.py        # Configuracoes via pydantic-settings
+|   |   |-- database.py      # SQLite + SQLAlchemy
+|   |   |-- seed.py          # Dados iniciais de exemplo
+|   |   |-- models/          # SQLAlchemy models
+|   |   |-- schemas/         # Pydantic schemas (request/response)
+|   |   |-- repositories/    # Camada de acesso a dados
+|   |   |-- services/        # Logica de negocio
+|   |   |-- routes/          # Endpoints da API
+|   |-- tests/               # Testes com pytest
+|   |-- requirements.txt     # Dependencias de producao
+|   |-- requirements-dev.txt # Dependencias de desenvolvimento
+|   |-- pyproject.toml       # Configuracao de ferramentas (ruff, mypy, pytest)
+|   |-- .env.example         # Template de variaveis de ambiente
+|-- frontend-angular/        # Frontend Angular
+|-- docs/                    # Diagramas de arquitetura
+```
+
+## Como rodar na maquina
+
+### 1. Clonar o Repositorio
 
 ```bash
-git clone [https://github.com/seu-usuario/insvestiment_service_poc.git](https://github.com/seu-usuario/insvestiment_service_poc.git)
+git clone https://github.com/vitorsantos-vs/insvestiment_service_poc.git
 cd insvestiment_service_poc
 ```
 
 ### 2. Backend (Python + FastAPI)
+
 Abra um terminal na pasta do backend:
 
 ```bash
+cd backend-python
+
 # Criar e ativar ambiente virtual
 python -m venv venv
-source venv/Scripts/activate  # No Windows use: venv\Scripts\activate
+source venv/bin/activate  # No Windows: venv\Scripts\activate
 
-# Instalar dependências e rodar
-pip install fastapi uvicorn
-uvicorn main:app --reload
+# Instalar dependencias
+pip install -r requirements.txt
+
+# (Opcional) Instalar dependencias de desenvolvimento
+pip install -r requirements-dev.txt
+
+# Copiar arquivo de configuracao
+cp .env.example .env
+
+# Rodar a aplicacao
+uvicorn app.main:app --reload
 ```
-📍 **API disponível em:** http://localhost:8000/docs
 
-### 3. Frontend (Angular)
+**API disponivel em:** http://localhost:8000/docs
+
+**Endpoints disponiveis:**
+
+| Metodo | Endpoint | Descricao |
+|--------|----------|-----------|
+| GET | `/api/custodia/{cliente_id}` | Posicao consolidada de proventos |
+| GET | `/api/custodia/{cliente_id}?ticker=PETR4` | Filtrar por ticker |
+| GET | `/api/custodia/{cliente_id}?data_inicio=2026-05-01&data_fim=2026-05-31` | Filtrar por data |
+| GET | `/api/custodia/{cliente_id}/tickers` | Listar tickers em custodia |
+| POST | `/api/custodia/` | Cadastrar novo provento |
+| PATCH | `/api/custodia/{provento_id}` | Atualizar provento |
+| DELETE | `/api/custodia/{provento_id}` | Remover provento |
+| GET | `/health` | Health check |
+
+### 3. Rodar Testes
+
+```bash
+cd backend-python
+
+# Testes unitarios e de integracao
+pytest
+
+# Com cobertura
+pytest --cov=app
+
+# Linting
+ruff check app/ tests/
+
+# Type checking
+mypy app/
+```
+
+### 4. Frontend (Angular)
+
 Abra um novo terminal na pasta do frontend:
 
 ```bash
-# Instalar dependências
+cd frontend-angular
+
+# Instalar dependencias
 npm install
 
 # Iniciar servidor
 ng serve
 ```
-📍 **Aplicação disponível em:** http://localhost:4200
+
+**Aplicacao disponivel em:** http://localhost:4200
 
 ---
-## 🏗️ Arquitetura do Sistema
 
-Abaixo estão os diagramas representando a evolução da arquitetura deste projeto, desde a execução local até o ambiente alvo na nuvem.
+## Arquitetura do Sistema
 
 ### Arquitetura Simplificada (POC Local)
 ![Diagrama da Arquitetura Simplificada](docs/arquitetura-poc-simplificada.png)
@@ -54,4 +126,21 @@ Abaixo estão os diagramas representando a evolução da arquitetura deste proje
 ### Arquitetura Completa (Alvo AWS)
 ![Diagrama da Arquitetura AWS Completa](docs/arquitetura-poc-completa.png)
 
-*Engenhario de Software Jr - POC Técnica*
+## Tecnologias
+
+**Backend:**
+- Python 3.11+
+- FastAPI (framework web)
+- SQLAlchemy (ORM)
+- SQLite (banco de dados local)
+- Pydantic (validacao de dados)
+- pytest (testes)
+- ruff (linting)
+- mypy (type checking)
+
+**Frontend:**
+- Angular 21
+- TypeScript
+- RxJS
+
+*Engenharia de Software Jr - POC Tecnica*
